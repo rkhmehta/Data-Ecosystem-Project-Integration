@@ -1,38 +1,34 @@
-# Data-Ecosystem-Project-Integration
+# Data Ecosystem Integration: Yelp and NFT Sales
 
-This repository encompasses Knime workflows for extracting data from Yelp and NFT Sales, establishing a data table on a MongoDB Cloud Cluster, and generating insights through Knime. The project involves the integration of Yelp data and sales data of a specific NFT.
+Builds a small data ecosystem that pulls from two very different sources (Yelp business data and NFT sales from a blockchain analytics API), stores both in **MongoDB Cloud**, and analyzes them with **KNIME** workflows.
 
-### Features:
+## Architecture
 
-MongoDB Cluster Setup:
-Establishment of MongoDB clusters for both Yelp and NFT Sales data.
-Extraction of Yelp data using Knime and loading it into a personal MongoDB cluster.
-API link setup between Python instance and Flipside data access endpoint for NFT Sales data extraction.
-Conversion of extracted NFT Sales data from JSON to a DataFrame and loading it into the MongoDB cluster.
+```
+Yelp dataset ──► KNIME ETL workflow ─────────────┐
+                                                  ├──► MongoDB Cloud ──► KNIME insights workflows
+Flipside API ──► Python (JSON → DataFrame) ──────┘
+```
 
-Knime Workflow Setup:
-Creation of two Knime workflows—one for Yelp DataBase and another for NFT Sales Insights.
-Workflow files available in the repository for easy understanding and replication.
+## Pipelines
 
-### Approach:
+**Yelp data**
+- Extracted, transformed and loaded into a MongoDB cluster with the KNIME "Yelp DataBase" workflow.
 
-Step 1: Setup MongoDB Clusters
+**NFT sales (Pudgy Penguins collection)**
+- A Python script calls the Flipside data API, converts the JSON response into a pandas DataFrame, and loads it into MongoDB.
+- The KNIME "NFT Sales Insights" workflow analyzes and visualizes sales activity.
 
-Yelp Data Loading:
-Extraction of Yelp data using Knime.
-Loading Yelp data into a personal MongoDB cluster.
+## Tech stack
 
-NFT Sales Data Loading:
-API link setup between Python instance and Flipside data access endpoint for NFT Sales data.
-Extraction of NFT Sales data based on the project name ("Pudgy Penguins").
-Conversion of extracted data to a DataFrame and loading it into the MongoDB cluster.
+Python · pandas · REST API (Flipside) · MongoDB Cloud · KNIME
 
-Step 2: Knime Workflow Setup
+## Skills demonstrated
 
-Yelp DataBase Workflow:
-Knime workflow dedicated to handling Yelp data.
-Extracting, transforming, and loading Yelp data for further analysis.
+- Integrating structured and API-sourced data into one NoSQL store
+- Low-code ETL and analytics with KNIME
+- Working with JSON from an external API
 
-NFT Sales Insights Workflow:
-Knime workflow focused on generating insights from NFT Sales data.
-Analyzing and visualizing sales data to derive meaningful insights.
+## Author
+
+**Raj Mehta** · [LinkedIn](https://www.linkedin.com/in/rajmehta1120)
